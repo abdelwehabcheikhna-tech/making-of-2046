@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal 2046 · le making-of de TechNova</title>
+<meta name="description" content="On revient de 2046, nos souvenirs s'effacent, on a une nuit pour construire le musée. Le making-of heure par heure.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b1430'/><rect x='3' y='7' width='7' height='3' fill='%23f2b84b'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b1430;color:#eef1fa;font:18px/1.6 "Segoe UI",system-ui,sans-serif}
+main,footer{max-width:820px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.1;padding-top:72px}
+h2{font-size:clamp(25px,4.5vw,34px);line-height:1.2}
+h3{font-size:18px;margin-top:20px}
+a{color:#f2b84b}
+a:focus-visible,summary:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+.intro{color:#c3cbe4;max-width:60ch;margin:20px 0 40px}
+.jauge{display:flex;justify-content:space-between;margin-bottom:8px}
+.piste{height:10px;background:#223058;margin-bottom:56px}
+.piste div{height:10px;background:#f2b84b}
+article{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:36px 0;border-top:1px solid #223058}
+.quand{color:#f2b84b;font-weight:600}
+.quand small{display:block;color:#9aa6cb;font-weight:400;font-size:15px}
+article p,article li{color:#c3cbe4;margin-top:10px;overflow-wrap:anywhere}
+article ol{padding-left:22px}
+article .mots{color:#9aa6cb;font-size:16px}
+details{margin-top:18px}
+summary{cursor:pointer;padding:8px 0}
+footer{padding-top:36px;padding-bottom:64px;color:#c3cbe4}
+@media(max-width:600px){article{grid-template-columns:1fr;gap:10px}.quand small{display:inline;margin-left:10px}h1{padding-top:48px}}
+</style>
+</head>
+<body>
+<main>
+<h1>On revient de 2046. Nos souvenirs s'effacent.</h1>
+<p class="intro">On a une nuit pour construire le musée des réussites de l'Humanité. Voici le journal de cette nuit, écrit heure par heure par un agent IA à partir de nos commits et des salles du musée.</p>
+<div class="jauge"><span>Mémoire restante</span><span id="reste">73 %</span></div>
+<div class="piste"><div id="barre" style="width:73%"></div></div>
+<article><div class="quand">20h34<small>mémoire 75 %</small></div><div><h2>En 2041, le désert a pris un râteau.</h2>
+<p>Souvenir du futur : la Grande Muraille verte est finie, de la Mauritanie à Djibouti.</p>
+<p>Le vrai projet, lui, a bien été lancé en 2007 par l&#x27;Union africaine.</p>
+<p class="mots">#NuitDeLInfo2026 #Journal2046 #GrandeMurailleVerte</p>
+<details><summary>Le script du réel</summary><ol><li>Une poignée de sable : « 2007 : l&#x27;Afrique lance un mur. »</li><li>Une plante verte posée sur le clavier : « Un mur d&#x27;arbres. »</li><li>La plante devient floue : « 2041 : fini ? On croit s&#x27;en souvenir. »</li></ol>
+<p>Voix off : « Le seul mur qu&#x27;on est fiers d&#x27;avoir vu grandir, c&#x27;est celui qu&#x27;il faut arroser. »</p></details>
+<p><a href="2026-12-03_20h34.png">Image du post</a></p></div></article>
+<article><div class="quand">19h38<small>mémoire 81 %</small></div><div><h2>En 2046, on a oublié comment cliquer.</h2>
+<p>Alors notre musée se visite au défilement : 5 salles, 21 objets, de Pluton déclassée en 2006 à des souvenirs presque illisibles en 2046.</p>
+<p class="mots">#NuitDeLInfo2026 #Journal2046 #MakingOf</p>
+<details><summary>Le script du réel</summary><ol><li>Un doigt cherche un bouton : « Où est-ce qu&#x27;on clique ? »</li><li>Défilement rapide des salles : « Nulle part. Défile. »</li><li>Le souvenir de 2046 s&#x27;efface : « Vite, on oublie déjà. »</li></ol>
+<p>Voix off : « Quarante ans d&#x27;Histoire, un seul doigt, et une mémoire qui flanche. »</p></details>
+<h3>Échec de l&#x27;heure</h3>
+<p>Notre musée effaçait les souvenirs plus vite que nous : chaque texte restait lisible environ 1 seconde.</p>
+<p>Corrigé : plus le texte est long, plus la pause est longue. Leçon : un visiteur n&#x27;est pas un scanner.</p>
+<p class="mots">#NuitDeLInfo2026 #EchecDeLHeure #UX</p>
+<p><a href="2026-12-03_19h38.png">Image du post</a></p></div></article>
+</main>
+<footer>
+<p>TechNova, FST Nouakchott · Nuit de l'Info 2026</p>
+<p><a href="https://github.com/abdelwehabcheikhna-tech/making-of-2046">Voir les scripts et l'agent sur GitHub</a></p>
+</footer>
+<script>
+const debut = 1796312340000, fin = 1796367660000;
+function jauge() {
+  const m = Math.max(0, Math.min(100, Math.round(100 * (fin - Date.now()) / (fin - debut))));
+  document.getElementById('reste').textContent = m + ' %';
+  document.getElementById('barre').style.width = m + '%';
+}
+jauge();
+setInterval(jauge, 60000);
+</script>
+</body>
+</html>

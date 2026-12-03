@@ -32,3 +32,7 @@ Chaque heure, un agent Claude programmé dans l'application de bureau :
 4. marque les faits comme racontés (`python making_of.py --valider`).
 
 Une personne de l'équipe relit et publie.
+
+## La page web
+
+`python page.py` crée `public/index.html` à partir de `posts/`. Vercel publie ce dossier.

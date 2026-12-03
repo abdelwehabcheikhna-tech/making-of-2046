@@ -1,0 +1,4 @@
+# Écrivez ici ce qui se passe, une ligne par événement. L'agent le raconte à l'heure suivante.
+# Exemple : la 3D a planté sur téléphone, on a allégé les images
+# Exemple : post de l'équipe X : « on a renversé du café sur le serveur »
+# Les lignes qui commencent par # sont ignorées. Pas de noms, pas de mots de passe.

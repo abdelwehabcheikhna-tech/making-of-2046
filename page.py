@@ -124,9 +124,11 @@ def article(fichier):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     PUBLIC.mkdir(exist_ok=True)
+    dernier = max((f.stem for f in POSTS.glob("*.md")), default=f"{DEBUT:%Y-%m-%d_%Hh%M}")
+    quand = datetime.strptime(dernier, "%Y-%m-%d_%Hh%M").replace(tzinfo=PARIS)
     articles = "\n".join(filter(None, (article(f) for f in sorted(POSTS.glob("*.md"), reverse=True))))
     page = PAGE
-    for cle, valeur in {"__ARTICLES__": articles, "__DEPOT__": DEPOT, "__MEMOIRE__": str(memoire(datetime.now(PARIS))),
+    for cle, valeur in {"__ARTICLES__": articles, "__DEPOT__": DEPOT, "__MEMOIRE__": str(memoire(quand)),
                         "__DEBUT__": str(int(DEBUT.timestamp() * 1000)), "__FIN__": str(int(FIN.timestamp() * 1000))}.items():
         page = page.replace(cle, valeur)
     (PUBLIC / "index.html").write_text(page, encoding="utf-8")

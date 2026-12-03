@@ -36,3 +36,8 @@ Une personne de l'équipe relit et publie.
 ## La page web
 
 `python page.py` crée `public/index.html` à partir de `posts/`. Vercel publie ce dossier.
+
+## La mise en ligne automatique
+
+À la fin de chaque passage, l'agent lance `python publier.py` : il pousse les posts et la dernière version du musée, et Vercel publie.
+Rien ne part si un post contient un secret, si le code du musée est cassé, ou après 8h01.

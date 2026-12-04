@@ -3,79 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Journal 2046 · le making-of de TechNova</title>
+<title>Journal 2046, le making-of de TechNova</title>
 <meta name="description" content="On revient de 2046, nos souvenirs s'effacent, on a une nuit pour construire le musée. Le making-of heure par heure.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b1430'/><rect x='3' y='7' width='7' height='3' fill='%23f2b84b'/></svg>">
+<link rel="preload" href="Lexend-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// L'entrée s'affiche d'abord ; un lien vers un post (#21h31) ouvre directement le journal.
+const page = document.documentElement;
+page.classList.add(/^#(?!commits$)./.test(location.hash) ? 'dedans' : 'dehors');
+</script>
 <style>
+@font-face{font-family:Lexend;src:url(Lexend-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--givre:#f4f5f6;--encre:#0c0f13;--nuit:#0b1430;--nuit-2:#223058;--clair:#eef1fa;--doux:#c3cbe4;--lampe:#f2b84b}
 *{box-sizing:border-box;margin:0}
-body{background:#0b1430;color:#eef1fa;font:18px/1.6 "Segoe UI",system-ui,sans-serif}
-main,footer{max-width:820px;margin:0 auto;padding:0 24px}
-h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance}
-h1{font-size:clamp(36px,7vw,60px);line-height:1.1;padding-top:72px}
-h2{font-size:clamp(25px,4.5vw,34px);line-height:1.2}
-h3{font-size:18px;margin-top:20px}
-a{color:#f2b84b}
-a:focus-visible,summary:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
-.intro{color:#c3cbe4;max-width:60ch;margin:20px 0 40px}
-.jauge{display:flex;justify-content:space-between;margin-bottom:8px}
-.piste{height:10px;background:#223058;margin-bottom:56px}
-.piste div{height:10px;background:#f2b84b}
-article{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:36px 0;border-top:1px solid #223058}
-.quand{color:#f2b84b;font-weight:600}
-.quand small{display:block;color:#9aa6cb;font-weight:400;font-size:15px}
-article p,article li{color:#c3cbe4;margin-top:10px;overflow-wrap:anywhere}
-article ol{padding-left:22px}
-article .mots{color:#9aa6cb;font-size:16px}
-details{margin-top:18px}
-summary{cursor:pointer;padding:8px 0}
-footer{padding-top:36px;padding-bottom:64px;color:#c3cbe4}
-@media(max-width:600px){article{grid-template-columns:1fr;gap:10px}.quand small{display:inline;margin-left:10px}h1{padding-top:48px}}
+body{background:var(--nuit);color:var(--clair);font:400 17px/1.6 Lexend,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--lampe);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.dehors .journal,.dedans .entree{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.entree{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,5vw,64px);background:var(--givre);color:var(--encre)}
+.entree h1{font-size:clamp(44px,min(7.1vw,17svh),136px);font-weight:650;line-height:1;letter-spacing:-.045em}
+.entree h1 .ligne{display:block}
+.entree h1 .mot{display:inline-block;white-space:nowrap}
+.entree h1 i{font-style:normal;transition:opacity 1.6s ease}
+.entree h1 i.perdue{opacity:.1}
+.seuil{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:32px 64px}
+.seuil p{max-width:34ch;text-wrap:balance;font-size:18px}
+.login{margin-top:24px}
+.login label{display:block;font-weight:550;margin-bottom:8px}
+.login div,.portes{display:flex;flex-wrap:wrap;gap:12px}
+.login input{flex:1 1 200px;min-width:0;font:inherit;font-size:18px;color:var(--encre);background:#fff;border:1px solid #5f6875;border-radius:6px;padding:14px 16px}
+.login button,.connecte .visiteur{background:var(--nuit);color:var(--clair)}
+.login button,.visiteur{font:inherit;font-size:18px;font-weight:550;text-decoration:none;padding:14px 28px;border:1px solid var(--nuit);border-radius:6px;cursor:pointer}
+.login button:hover,.connecte .visiteur:hover{background:#1a2a5c}
+.login p{margin-top:8px;font-size:16px}
+.portes{align-items:center;margin-top:20px}
+.visiteur:hover{background:#e2e5ea}
+.sortir{font:inherit;font-size:16px;min-height:44px;padding:0 8px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.connecte .login,html:not(.connecte) .sortir{display:none}
+.entree :focus-visible{outline-color:#b3420d}
+.dernier{display:block;max-width:44ch;margin-top:20px;font-size:16px}
+.jauge{width:min(100%,340px)}
+.jauge div{display:flex;justify-content:space-between;margin-bottom:8px}
+.jauge .rendre{margin-top:12px;font-size:16px}
+.jauge b{display:block;height:8px;background:#d3d7de}
+.jauge b span{display:block;height:8px;background:var(--encre)}
+
+.journal{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 48px}
+.journal header{display:flex;align-items:center;justify-content:space-between;gap:0 32px;min-height:72px}
+.journal header>a{padding:10px 0;white-space:nowrap}
+.marque{font-weight:650;text-decoration:none}
+.retour,.fil,.dedans article:not(.ouvert),.lecteur .mur,.lecteur:not(.seul) .marque{display:none}
+.lecteur:not(.seul) .retour{display:block}
+
+/* Le mur : tous les réels de la nuit */
+.mur h1{font-size:clamp(34px,5vw,60px);font-weight:650;line-height:1.05;letter-spacing:-.035em;margin:24px 0 36px}
+.mur div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,42%),1fr));gap:36px 20px}
+.mur a{text-decoration:none;line-height:1.35}
+.mur img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:6px;margin-bottom:12px;transition:transform .25s ease}
+.mur b{display:block;color:var(--lampe);font-weight:550;margin-bottom:2px}
+@media(hover:hover){.mur a:hover img{transform:translateY(-6px)}}
+
+/* Le lecteur : un réel à la fois, dans la lumière de sa salle */
+.ambiance{position:fixed;inset:-80px;z-index:-1;background:center/230%;filter:blur(60px) brightness(.55) saturate(1.8);opacity:.32;display:none}
+.lecteur .ambiance{display:block}
+.lecteur:not(.seul) .fil{display:flex;flex:1;align-items:center;gap:6px;max-width:760px}
+.fil a{text-decoration:none;font-size:13px;text-align:center;color:var(--doux)}
+.fil .heures{display:flex;flex:1;gap:6px}
+.fil .heures a{flex:1;min-width:0;padding:14px 0 6px}
+.fil s{display:block;height:5px;margin-bottom:4px;background:rgba(238,241,250,.28);border-radius:3px;overflow:hidden;text-decoration:none}
+.fil .vu s{background:rgba(238,241,250,.62)}
+.fil [aria-current]{color:var(--clair);font-weight:550}
+.fil [aria-current] s{background:rgba(238,241,250,.28)}
+.fil i{display:block;width:0;height:100%;background:var(--lampe)}
+.fil .pas{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--clair)}
+.fil .pas:hover{background:rgba(238,241,250,.14)}
+.fil .pas:not([href]){visibility:hidden}
+.fil svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(36px,6vw,96px);padding:8px 0 56px;scroll-margin-top:200px}
+.media{--large:max(240px,min(calc((100svh - 160px)*.5625),460px));width:var(--large);position:sticky;top:16px;align-self:start}
+.scene{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--nuit)}
+.scene video{display:block;width:100%;height:100%;cursor:pointer}
+.scene.arret::after{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;pointer-events:none;background:rgba(11,20,48,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2b84b'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/52px no-repeat}
+.scene.finie::after{display:none}
+.suite{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:12px;padding:32px;background:rgba(11,20,48,.86)}
+.finie .suite{display:flex}
+.suite>*{font:inherit;font-weight:550;text-align:center;text-decoration:none;padding:14px;border-radius:6px;border:1px solid #8794bf;background:none;color:var(--clair);cursor:pointer}
+.suite a{background:var(--lampe);border-color:var(--lampe);color:var(--nuit)}
+.commandes{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.commandes button{font:inherit;font-size:15px;min-height:44px;padding:0 4px;color:var(--clair);background:none;border:0;cursor:pointer}
+.commandes button:hover{text-decoration:underline;text-underline-offset:.25em}
+.recit{padding-top:clamp(0px,5svh,56px)}
+.heure{color:var(--lampe);font-weight:550}
+h2{font-size:clamp(30px,3.9vw,54px);font-weight:600;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;margin:6px 0 22px}
+article p{color:var(--doux);max-width:60ch;margin-bottom:12px}
+article .mots{font-size:15px;overflow-wrap:anywhere}
+dl{margin:32px 0 0;display:grid;gap:18px;max-width:60ch}
+dt{font-weight:550}
+dd{margin:0;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.actions>*{font:inherit;font-size:16px;color:var(--clair);background:none;border:1px solid #5a6a9c;border-radius:6px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.actions>:hover{background:var(--nuit-2)}
+.actions [aria-pressed=true]{background:var(--lampe);border-color:var(--lampe);color:var(--nuit);cursor:default}
+.avis{margin-top:40px;max-width:60ch}
+.avis ul{list-style:none;padding:0;margin:0 0 20px}
+.avis li{padding:12px 0;border-bottom:1px solid var(--nuit-2);overflow-wrap:anywhere}
+.avis time{display:block;font-size:15px;color:var(--doux)}
+.avis label{display:block}
+.avis .identite{margin:0 0 12px;font-size:16px}
+.avis input{display:block;width:100%;margin:10px 0;font:inherit;color:var(--encre);background:var(--clair);border:0;border-radius:6px;padding:12px 14px}
+.avis form button{font:inherit;font-weight:550;color:var(--nuit);background:var(--lampe);border:0;border-radius:6px;padding:12px 20px;cursor:pointer}
+.avis form button:disabled{opacity:.6}
+.avis [role=status]{margin:10px 0 0;min-height:1.6em}
+.sansbase [data-jaime],.sansbase .avis,.sansbase .rendre{display:none}
+.vide{padding:72px 0;color:var(--doux)}
+.bas{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 48px}
+.commits{padding:56px 0}
+.commits h2{margin:0 0 32px}
+.commits>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px 56px}
+.commits h3{font-size:22px;font-weight:600}
+.commits h3 span{font-size:16px;font-weight:400;color:var(--doux);margin-left:8px}
+.commits ul{list-style:none;padding:0}
+.commits li{display:grid;grid-template-columns:4em 1fr;padding:10px 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.commits time{color:var(--lampe)}
+.commits summary{cursor:pointer;padding:10px 0;text-decoration:underline;text-underline-offset:.2em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:28px 0 0;border-top:1px solid rgba(238,241,250,.18);color:var(--doux)}
+@media(max-width:820px){
+.journal header{flex-wrap:wrap;min-height:0;padding-top:6px}
+.lecteur:not(.seul) .fil{order:3;flex:1 0 100%}
+.fil .pas,.fil .heures span{display:none}
+.fil .heures a{padding:12px 0 14px}
+article{grid-template-columns:minmax(0,1fr);gap:12px}
+.media{--large:min(100%,max(240px,calc((100svh - 190px)*.5625)));position:static;justify-self:center}
+.recit{padding-top:0}
+}
+::view-transition-group(reel){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media(prefers-reduced-motion:reduce){.entree h1 i,.mur img{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>On revient de 2046. Nos souvenirs s'effacent.</h1>
-<p class="intro">On a une nuit pour construire le musée des réussites de l'Humanité. Voici le journal de cette nuit, écrit heure par heure par un agent IA à partir de nos commits et des salles du musée.</p>
-<div class="jauge"><span>Mémoire restante</span><span id="reste">71 %</span></div>
-<div class="piste"><div id="barre" style="width:71%"></div></div>
-<article><div class="quand">21h09<small>mémoire 71 %</small></div><div><h2>Ton tiroir à vieux téléphones est une mine.</h2>
-<p>Souvenir du futur : en 2035, les batteries usées sont recyclées à presque 100 %.</p>
-<p>Lithium, cobalt, nickel : on creuse les tiroirs, plus la Terre.</p>
-<p class="mots">#NuitDeLInfo2026 #Journal2046 #MineUrbaine</p>
-<details><summary>Le script du réel</summary><ol><li>Une main ouvre un tiroir plein de câbles : « Cherche mineur motivé. »</li><li>Un vieux téléphone levé comme une pépite : « Lithium, cobalt, nickel. »</li><li>L&#x27;image devient floue : « 2035 : la mine urbaine. On croit s&#x27;en souvenir. »</li></ol>
-<p>Voix off : « Le trésor n&#x27;était pas au fond de la Terre, il était sous les vieux chargeurs. »</p></details>
-<p><a href="2026-12-03_21h09.png">Image du post</a></p></div></article>
-<article><div class="quand">20h34<small>mémoire 75 %</small></div><div><h2>En 2041, le désert a pris un râteau.</h2>
-<p>Souvenir du futur : la Grande Muraille verte est finie, de la Mauritanie à Djibouti.</p>
-<p>Le vrai projet, lui, a bien été lancé en 2007 par l&#x27;Union africaine.</p>
-<p class="mots">#NuitDeLInfo2026 #Journal2046 #GrandeMurailleVerte</p>
-<details><summary>Le script du réel</summary><ol><li>Une poignée de sable : « 2007 : l&#x27;Afrique lance un mur. »</li><li>Une plante verte posée sur le clavier : « Un mur d&#x27;arbres. »</li><li>La plante devient floue : « 2041 : fini ? On croit s&#x27;en souvenir. »</li></ol>
-<p>Voix off : « Le seul mur qu&#x27;on est fiers d&#x27;avoir vu grandir, c&#x27;est celui qu&#x27;il faut arroser. »</p></details>
-<p><a href="2026-12-03_20h34.png">Image du post</a></p></div></article>
-<article><div class="quand">19h38<small>mémoire 81 %</small></div><div><h2>En 2046, on a oublié comment cliquer.</h2>
-<p>Alors notre musée se visite au défilement : 5 salles, 21 objets, de Pluton déclassée en 2006 à des souvenirs presque illisibles en 2046.</p>
-<p class="mots">#NuitDeLInfo2026 #Journal2046 #MakingOf</p>
-<details><summary>Le script du réel</summary><ol><li>Un doigt cherche un bouton : « Où est-ce qu&#x27;on clique ? »</li><li>Défilement rapide des salles : « Nulle part. Défile. »</li><li>Le souvenir de 2046 s&#x27;efface : « Vite, on oublie déjà. »</li></ol>
-<p>Voix off : « Quarante ans d&#x27;Histoire, un seul doigt, et une mémoire qui flanche. »</p></details>
-<h3>Échec de l&#x27;heure</h3>
-<p>Notre musée effaçait les souvenirs plus vite que nous : chaque texte restait lisible environ 1 seconde.</p>
-<p>Corrigé : plus le texte est long, plus la pause est longue. Leçon : un visiteur n&#x27;est pas un scanner.</p>
-<p class="mots">#NuitDeLInfo2026 #EchecDeLHeure #UX</p>
-<p><a href="2026-12-03_19h38.png">Image du post</a></p></div></article>
+<section class="entree" id="entree">
+<h1 id="phrase">On revient de 2046. Nos souvenirs s'effacent.</h1>
+<div class="seuil">
+<div>
+<p>On a une nuit pour construire le musée. Voici le journal de cette nuit, heure par heure.</p>
+<form class="login" id="login"><label for="pseudo">Ton pseudo</label>
+<div><input id="pseudo" name="pseudo" required maxlength="20" autocomplete="nickname" pattern="(?!.*(https?:\/\/|www\.|\S@\S|\d([ .\-]?\d){7}|[Tt][Ee][Cc][Hh][\s._\-]*[Nn][Oo][Vv][Aa]))\s*\S.{0,18}\S\s*" title="2 à 20 caractères, sans lien, e-mail ni numéro de téléphone. « TechNova » est réservé à l'équipe."><button>Se connecter</button></div>
+<p>Pas d'e-mail, pas de mot de passe.</p></form>
+<div class="portes"><a class="visiteur" href="#journal">Entrer en visiteur</a><button type="button" class="sortir">Se déconnecter</button></div>
+<a class="dernier" href="#commits">42 commits cette nuit. Le dernier, à 04h23 : Casse-musée : guide pour le jury</a>
+</div>
+<div class="jauge"><div><span>Mémoire restante</span><span id="reste">68 %</span></div><b><span id="barre" style="width:68%"></span></b><p class="rendre">Chaque commentaire nous rend une lettre.</p></div>
+</div>
+</section>
+<div class="ambiance" aria-hidden="true"></div>
+<main class="journal" id="journal" tabindex="-1">
+<header><a class="marque" href="#">Journal 2046</a><a class="retour" href="#journal">Toutes les heures</a><nav class="fil" aria-label="Heures"><a class="pas avant" aria-label="Heure précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="heures"><a href="#19h38" aria-label="19h38"><s><i></i></s><span>19h38</span></a><a href="#20h34" aria-label="20h34"><s><i></i></s><span>20h34</span></a><a href="#21h09" aria-label="21h09"><s><i></i></s><span>21h09</span></a><a href="#21h31" aria-label="21h31"><s><i></i></s><span>21h31</span></a></div><a class="pas apres" aria-label="Heure suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav><a href="https://musee-technova.vercel.app">Visiter le musée</a></header>
+<section class="mur"><h1>La nuit, heure par heure</h1><div><a href="#19h38"><img src="2026-12-03_19h38.jpg" alt="" width="600" height="1066" loading="lazy"><b>19h38</b>En 2046, on a oublié comment cliquer.</a><a href="#20h34"><img src="2026-12-03_20h34.jpg" alt="" width="600" height="1066" loading="lazy"><b>20h34</b>En 2041, le désert a pris un râteau.</a><a href="#21h09"><img src="2026-12-03_21h09.jpg" alt="" width="600" height="1066" loading="lazy"><b>21h09</b>Ton tiroir à vieux téléphones est une mine.</a><a href="#21h31"><img src="2026-12-03_21h31.jpg" alt="" width="600" height="1066" loading="lazy"><b>21h31</b>On revient de 2046. On a déjà oublié pourquoi.</a></div></section>
+<article id="21h31" tabindex="-1">
+<div class="media"><div class="scene"><video controls playsinline preload="none" poster="2026-12-03_21h31.jpg" src="2026-12-03_21h31.mp4" aria-label="Réel de 21h31"></video>
+<div class="suite"><a></a><button type="button">Revoir</button></div></div>
+<div class="commandes"><button type="button">Lire</button><button type="button">Couper le son</button></div></div>
+<div class="recit"><p class="heure">21h31</p><h2>On revient de 2046.<br>On a déjà oublié pourquoi.</h2>
+<div class="actions"><button type="button" data-jaime="21h31" aria-pressed="false">J'aime <span>0</span></button><button type="button" data-partager="21h31">Partager</button><a href="2026-12-03_21h31.png" download>Télécharger l'image</a></div>
+<p>Alors on construit un musée avant de tout perdre&nbsp;: 5&nbsp;salles, 21&nbsp;objets, et il suffit de faire défiler.</p><p>Premier raté&nbsp;: chaque texte disparaissait en 1&nbsp;seconde. Corrigé&nbsp;: plus il est long, plus il reste.</p><p class="mots">#NuitDeLInfo2026 #Journal2046 #MakingOf</p><dl><div><dt>Ce qu&#x27;on a essayé</dt><dd>Un défilement libre. Chaque texte restait lisible environ 1&nbsp;seconde.</dd></div><div><dt>Ce qu&#x27;on a changé</dt><dd>La page se pose sur chaque objet, plus longtemps quand le texte est long.</dd></div><div><dt>Ce qu&#x27;on a appris</dt><dd>Un visiteur n&#x27;est pas un scanner.</dd></div></dl><section class="avis"><ul aria-label="Commentaires"></ul><form><p class="identite"><span>Tu es visiteur.</span> <a href="#">Se connecter</a></p><label>Et toi, quel souvenir veux-tu sauver ?
+<input name="texte" required minlength="2" maxlength="280" autocomplete="off"></label><button>Envoyer</button><p role="status"></p></form></section></div></article>
+<article id="21h09" tabindex="-1">
+<div class="media"><div class="scene"><video controls playsinline preload="none" poster="2026-12-03_21h09.jpg" src="2026-12-03_21h09.mp4" aria-label="Réel de 21h09"></video>
+<div class="suite"><a></a><button type="button">Revoir</button></div></div>
+<div class="commandes"><button type="button">Lire</button><button type="button">Couper le son</button></div></div>
+<div class="recit"><p class="heure">21h09</p><h2>Ton tiroir à vieux téléphones est une mine.</h2>
+<div class="actions"><button type="button" data-jaime="21h09" aria-pressed="false">J'aime <span>0</span></button><button type="button" data-partager="21h09">Partager</button><a href="2026-12-03_21h09.png" download>Télécharger l'image</a></div>
+<p>Souvenir du futur&nbsp;: en 2035, les batteries usées sont recyclées à presque 100&nbsp;%.</p><p>Lithium, cobalt, nickel&nbsp;: on creuse les tiroirs, plus la Terre.</p><p class="mots">#NuitDeLInfo2026 #Journal2046 #MineUrbaine</p><section class="avis"><ul aria-label="Commentaires"></ul><form><p class="identite"><span>Tu es visiteur.</span> <a href="#">Se connecter</a></p><label>Et toi, quel souvenir veux-tu sauver ?
+<input name="texte" required minlength="2" maxlength="280" autocomplete="off"></label><button>Envoyer</button><p role="status"></p></form></section></div></article>
+<article id="20h34" tabindex="-1">
+<div class="media"><div class="scene"><video controls playsinline preload="none" poster="2026-12-03_20h34.jpg" src="2026-12-03_20h34.mp4" aria-label="Réel de 20h34"></video>
+<div class="suite"><a></a><button type="button">Revoir</button></div></div>
+<div class="commandes"><button type="button">Lire</button><button type="button">Couper le son</button></div></div>
+<div class="recit"><p class="heure">20h34</p><h2>En 2041, le désert a pris un râteau.</h2>
+<div class="actions"><button type="button" data-jaime="20h34" aria-pressed="false">J'aime <span>0</span></button><button type="button" data-partager="20h34">Partager</button><a href="2026-12-03_20h34.png" download>Télécharger l'image</a></div>
+<p>Souvenir du futur&nbsp;: la Grande Muraille verte est finie, de la Mauritanie à Djibouti.</p><p>Le vrai projet, lui, a bien été lancé en 2007&nbsp;par l&#x27;Union africaine.</p><p class="mots">#NuitDeLInfo2026 #Journal2046 #GrandeMurailleVerte</p><section class="avis"><ul aria-label="Commentaires"></ul><form><p class="identite"><span>Tu es visiteur.</span> <a href="#">Se connecter</a></p><label>Et toi, quel souvenir veux-tu sauver ?
+<input name="texte" required minlength="2" maxlength="280" autocomplete="off"></label><button>Envoyer</button><p role="status"></p></form></section></div></article>
+<article id="19h38" tabindex="-1">
+<div class="media"><div class="scene"><video controls playsinline preload="none" poster="2026-12-03_19h38.jpg" src="2026-12-03_19h38.mp4" aria-label="Réel de 19h38"></video>
+<div class="suite"><a></a><button type="button">Revoir</button></div></div>
+<div class="commandes"><button type="button">Lire</button><button type="button">Couper le son</button></div></div>
+<div class="recit"><p class="heure">19h38</p><h2>En 2046, on a oublié comment cliquer.</h2>
+<div class="actions"><button type="button" data-jaime="19h38" aria-pressed="false">J'aime <span>0</span></button><button type="button" data-partager="19h38">Partager</button><a href="2026-12-03_19h38.png" download>Télécharger l'image</a></div>
+<p>Alors notre musée se visite au défilement&nbsp;: 5&nbsp;salles, 21&nbsp;objets, de Pluton déclassée en 2006&nbsp;à des souvenirs presque illisibles en 2046.</p><p class="mots">#NuitDeLInfo2026 #Journal2046 #MakingOf</p><p>Notre musée effaçait les souvenirs plus vite que nous&nbsp;: chaque texte restait lisible environ 1&nbsp;seconde.</p><p>Corrigé&nbsp;: plus le texte est long, plus la pause est longue. Leçon&nbsp;: un visiteur n&#x27;est pas un scanner.</p><p class="mots">#NuitDeLInfo2026 #EchecDeLHeure #UX</p><section class="avis"><ul aria-label="Commentaires"></ul><form><p class="identite"><span>Tu es visiteur.</span> <a href="#">Se connecter</a></p><label>Et toi, quel souvenir veux-tu sauver ?
+<input name="texte" required minlength="2" maxlength="280" autocomplete="off"></label><button>Envoyer</button><p role="status"></p></form></section></div></article>
 </main>
-<footer>
-<p>TechNova, FST Nouakchott · Nuit de l'Info 2026</p>
-<p><a href="https://github.com/abdelwehabcheikhna-tech/making-of-2046">Voir les scripts et l'agent sur GitHub</a></p>
-</footer>
+<div class="bas">
+<section class="commits" id="commits"><h2>Ce que l'équipe a construit cette nuit</h2><div><section><h3>Le musée<span>10 commits</span></h3><ul><li><time>04h23</time>Casse-musée : guide pour le jury</li><li><time>04h10</time>Pli dans index.html : la mascotte fait partie du musée</li><li><time>04h09</time>Casse-musée : README</li><li><time>04h04</time>Casse-musée : lancement à la sortie, accessibilité et tests</li></ul><details><summary>Voir les 6 autres</summary><ul><li><time>03h24</time>Pli : veille « deux yeux au bord bas » (v0.14.0)</li><li><time>03h17</time>Casse-musée : objets 3D, pages et fin</li><li><time>02h13</time>Casse-musée : destructions et époques</li><li><time>01h20</time>Pli dans le musée : intégration sans modifier le musée</li><li><time>23h38</time>Casse-musée : moteur et mode démolition</li><li><time>17h39</time>Le musée des réussites de l&#x27;Humanité 2006 → 2046 : entrée, cinq salles et sortie, parcours au seul défilement (équipe TechNova, Nuit de l&#x27;Info 2026)</li></ul></details></section><section><h3>Pli, la mascotte<span>3 commits</span></h3><ul><li><time>04h10</time>Pli : les yeux en vague, veille au-dessus du bord, panneau qui ne glisse plus</li><li><time>01h20</time>Pli v0.13 : intégration au musée 2046, transformation du storyboard, fluidité</li><li><time>18h39</time>Pli, mascotte d&#x27;interface : composant, démo, répétition et refonte T-10 (en cours)</li></ul></section><section><h3>L&#x27;évasion du musée<span>29 commits</span></h3><ul><li><time>18h56</time>Document complete three-puzzle validation coverage</li><li><time>18h56</time>Cover answer validation for all three puzzles</li><li><time>18h55</time>Fix three-room puzzle rendering and answer prompt</li><li><time>18h55</time>Clarify remaining main-app integration requirement</li></ul><details><summary>Voir les 25 autres</summary><ul><li><time>18h55</time>Document official two-or-three-riddle requirements</li><li><time>18h55</time>Assert exactly three official challenge riddles</li><li><time>18h55</time>Use three-room desktop layout</li><li><time>18h55</time>Align mission with three official riddles</li><li><time>18h55</time>Respect official three-riddle limit in API</li><li><time>18h50</time>Document four-room cybersecurity challenge</li><li><time>18h50</time>Test all four cybersecurity puzzle rooms</li><li><time>18h50</time>Fit four challenge rooms on desktop</li><li><time>18h50</time>Update mission copy for four cybersecurity rooms</li><li><time>18h50</time>Restore fourth network security puzzle</li><li><time>18h47</time>Document challenge objectives, gameplay and integration requirements</li><li><time>18h47</time>Improve page metadata and browser presentation</li><li><time>18h47</time>Improve challenge layout, score panel and accessibility styles</li><li><time>18h46</time>Polish challenge gameplay, scoring and accessibility</li><li><time>18h41</time>Finalize Cyber Escape Challenge for integration</li><li><time>18h33</time>ci: test and build project on pushes and pull requests</li><li><time>18h33</time>fix: polish src/style.css for three-room mission</li><li><time>18h33</time>fix: polish vite.config.js for three-room mission</li><li><time>18h33</time>fix: polish src/main.jsx for three-room mission</li><li><time>18h33</time>chore: finalize package.json</li><li><time>18h33</time>chore: finalize README.md</li><li><time>18h33</time>chore: finalize vite.config.js</li><li><time>18h33</time>chore: finalize server/index.js</li><li><time>18h32</time>chore: finalize src/main.jsx</li><li><time>18h28</time>test: add API smoke tests</li></ul></details></section></div></section>
+<footer><span>TechNova, FST Nouakchott, Nuit de l'Info 2026</span><a href="https://github.com/abdelwehabcheikhna-tech/making-of-2046">Comment ce journal est fabriqué</a></footer>
+</div>
 <script>
-const debut = 1796312340000, fin = 1796367660000;
-function jauge() {
+const debut = 1796312340000, fin = 1796367660000, base = null;
+let rendues = 0;
+const phrase = document.getElementById('phrase'), texte = phrase.textContent;
+phrase.innerHTML = '<span class="sr">' + texte + '</span><span aria-hidden="true">' +
+  texte.split(/(?<=\.) /).map((ligne) => '<span class="ligne">' + ligne.split(' ').map((m) =>
+    '<span class="mot">' + [...m].map((l) => '<i>' + l + '</i>').join('') + '</span>').join(' ') + '</span>').join('') + '</span>';
+// Ordre fixe : tout le monde voit disparaître les mêmes lettres.
+const lettres = [...phrase.querySelectorAll('i')].map((el, n) => ({ el, rang: (n * 37 + 11) % 101 })).sort((a, b) => a.rang - b.rang);
+
+function memoire() {
   const m = Math.max(0, Math.min(100, Math.round(100 * (fin - Date.now()) / (fin - debut))));
   document.getElementById('reste').textContent = m + ' %';
   document.getElementById('barre').style.width = m + '%';
+  const perdues = Math.max(0, Math.round(lettres.length * (100 - m) / 100) - rendues);
+  lettres.forEach(({ el }, n) => el.classList.toggle('perdue', n < perdues));
 }
-jauge();
-setInterval(jauge, 60000);
+setTimeout(memoire, 700);
+setInterval(memoire, 60000);
+
+const memo = {
+  lire: (c) => { try { return localStorage.getItem(c); } catch { return null; } },
+  garder: (c, v) => { try { localStorage.setItem(c, v); } catch { /* navigation privée */ } },
+};
+
+// Le mur (#journal) montre tous les réels ; #21h31 ouvre celui de cette heure.
+const posts = [...document.querySelectorAll('article')].reverse(); // dans l'ordre de la nuit
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const un = (s, dans = document) => dans?.querySelector(s);
+const vignette = (a) => a && un('.mur a[href="#' + a.id + '"] img');
+let ouvert = null, muet = false, murY = 0, porteur = null;
+page.classList.toggle('seul', posts.length < 2);
+
+async function jouer(video) {
+  video.muted = muet;
+  try { await video.play(); } catch (e) {
+    // Le navigateur refuse le son sans clic : on joue sans le son, un bouton permet de l'activer.
+    if (e.name === 'NotAllowedError' && !video.muted) { video.muted = true; await video.play().catch(() => {}); }
+  }
+}
+
+function afficher(dedans, choisi) {
+  page.classList.toggle('dedans', dedans);
+  page.classList.toggle('dehors', !dedans);
+  page.classList.toggle('lecteur', !!choisi);
+  posts.forEach((a) => {
+    a.classList.toggle('ouvert', a === choisi);
+    if (a !== choisi) un('video', a).pause();
+  });
+  const avant = ouvert, n = posts.indexOf(choisi);
+  ouvert = choisi;
+  if (!choisi) {
+    scrollTo(0, dedans ? murY : 0);
+    if (dedans) (vignette(avant)?.parentElement || un('#journal')).focus({ preventScroll: true });
+    return;
+  }
+  const video = un('video', choisi);
+  un('.ambiance').style.backgroundImage = 'url("' + video.poster + '")';
+  memo.garder('vu-' + choisi.id, '1');
+  document.querySelectorAll('.fil .heures a').forEach((a, i) => {
+    i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    a.classList.toggle('vu', !!memo.lire('vu-' + posts[i].id));
+    un('i', a).style.width = 0;
+  });
+  [[un('.fil .avant'), posts[n - 1]], [un('.fil .apres'), posts[n + 1]]].forEach(([a, vers]) => {
+    if (a) vers ? a.setAttribute('href', '#' + vers.id) : a.removeAttribute('href');
+  });
+  un('.scene', choisi).classList.remove('finie');
+  if (video.readyState) video.currentTime = 0;
+  if (!calme) jouer(video);
+  scrollTo(0, 0);
+  choisi.focus({ preventScroll: true });
+}
+
+function aller() {
+  if (location.hash === '#commits') return; // visible sous l'entrée comme sous le journal
+  const dedans = location.hash.length > 1;
+  const choisi = (dedans && (posts.find((a) => '#' + a.id === location.hash) || (posts.length === 1 && posts[0]))) || null;
+  if (page.classList.contains('dedans') && !ouvert) murY = scrollY;
+  if (!document.startViewTransition || calme) return afficher(dedans, choisi);
+  // Le réel choisi grandit depuis sa vignette, et y retourne quand on ferme.
+  const avant = ouvert, nommer = (el) => {
+    if (porteur) porteur.style.viewTransitionName = '';
+    porteur = el || null;
+    if (porteur) porteur.style.viewTransitionName = 'reel';
+  };
+  nommer(avant ? un('.scene', avant) : vignette(choisi));
+  const passage = document.startViewTransition(() => {
+    nommer(null);
+    afficher(dedans, choisi);
+    nommer(choisi ? un('.scene', choisi) : vignette(avant));
+  });
+  passage.ready.catch(() => {});
+  passage.finished.then(() => nommer(null), () => {});
+}
+
+posts.forEach((a) => {
+  const video = un('video', a), scene = un('.scene', a), [lecture, son] = a.querySelectorAll('.commandes button');
+  const suivant = posts[posts.indexOf(a) + 1], lien = un('.suite a', a);
+  if (suivant) { lien.href = '#' + suivant.id; lien.textContent = 'Voir ' + suivant.id; }
+  else if (posts.length > 1) { lien.href = '#journal'; lien.textContent = 'Toutes les heures'; }
+  else lien.remove();
+  const etat = () => {
+    scene.classList.toggle('arret', video.paused);
+    lecture.textContent = video.paused ? 'Lire' : 'Pause';
+    son.textContent = video.muted ? 'Activer le son' : 'Couper le son';
+  };
+  const basculer = () => { scene.classList.remove('finie'); video.paused ? jouer(video) : video.pause(); };
+  video.controls = false;
+  ['play', 'pause', 'volumechange'].forEach((e) => video.addEventListener(e, etat));
+  video.addEventListener('click', basculer);
+  video.addEventListener('ended', () => scene.classList.add('finie'));
+  video.addEventListener('timeupdate', () => {
+    const trait = a === ouvert && un('.fil [aria-current] i');
+    if (trait) trait.style.width = 100 * video.currentTime / (video.duration || 15) + '%';
+  });
+  lecture.addEventListener('click', basculer);
+  un('.suite button', a).addEventListener('click', basculer);
+  son.addEventListener('click', () => { muet = video.muted = !video.muted; });
+  vignette(a)?.parentElement.addEventListener('pointerenter', () => { video.preload = 'auto'; });
+  // Sur téléphone, on glisse d'une heure à l'autre.
+  let x = 0, y = 0;
+  scene.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) un(dx < 0 ? '.fil .apres[href]' : '.fil .avant[href]')?.click();
+  });
+  etat();
+});
+
+addEventListener('keydown', (e) => {
+  if (!ouvert || posts.length < 2 || e.target.matches('input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft') un('.fil .avant[href]')?.click();
+  if (e.key === 'ArrowRight') un('.fil .apres[href]')?.click();
+  if (e.key === 'Escape') location.hash = 'journal';
+});
+addEventListener('hashchange', aller);
+if (page.classList.contains('dedans')) afficher(true, posts.find((a) => '#' + a.id === location.hash) || (posts.length === 1 && posts[0]) || null);
+
+// J'aime et commentaires
+const visiteur = memo.lire('visiteur') || crypto.randomUUID?.() || '00000000-0000-4000-8000-' + String(Date.now()).slice(-12);
+memo.garder('visiteur', visiteur);
+
+// Connexion : un simple pseudo, gardé dans ce navigateur et affiché avec les commentaires.
+let pseudo = memo.lire('pseudo') || '';
+function connecter(nom) {
+  pseudo = nom;
+  memo.garder('pseudo', nom);
+  page.classList.toggle('connecte', !!nom);
+  un('.visiteur').textContent = nom ? 'Entrer, ' + nom : 'Entrer en visiteur';
+  document.querySelectorAll('.identite').forEach((p) => {
+    un('span', p).textContent = nom ? 'Connecté : ' + nom + '.' : 'Tu es visiteur.';
+    un('a', p).textContent = nom ? 'Changer' : 'Se connecter';
+  });
+}
+connecter(pseudo);
+un('.sortir').addEventListener('click', () => { connecter(''); un('#pseudo').focus(); });
+
+async function appel(chemin, corps) {
+  const r = await fetch(base.url + '/rest/v1/reactions' + chemin, {
+    method: corps ? 'POST' : 'GET',
+    headers: { apikey: base.cle, ...(corps && { 'Content-Type': 'application/json', Prefer: 'return=minimal' }) },
+    body: corps && JSON.stringify(corps),
+  });
+  if (!r.ok) throw Object.assign(new Error((await r.json().catch(() => ({}))).message || ''), { statut: r.status });
+  return corps ? null : r.json();
+}
+
+async function reactions() {
+  if (!base || document.hidden) return;
+  const toutes = await appel('?select=id,heure,pseudo,texte,cree&order=id.desc&limit=1000').catch(() => null);
+  if (!toutes) return;
+  rendues = 0;
+  document.querySelectorAll('article').forEach((a) => {
+    const ici = toutes.filter((x) => x.heure === a.id), textes = ici.filter((x) => x.texte).reverse();
+    rendues += textes.length;
+    const coeur = a.querySelector('[data-jaime]');
+    coeur.querySelector('span').textContent = ici.length - textes.length;
+    coeur.setAttribute('aria-pressed', !!memo.lire('jaime-' + a.id));
+    a.querySelector('.avis ul').replaceChildren(...textes.map((x) => {
+      const li = document.createElement('li'), quand = document.createElement('time');
+      quand.textContent = (x.pseudo || 'Visiteur') + ', ' + new Date(x.cree).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).replace(':', 'h');
+      li.append(quand, x.texte);
+      return li;
+    }));
+  });
+  memoire();
+}
+if (base) { setTimeout(reactions, 900); setInterval(reactions, 15000); } else page.classList.add('sansbase');
+
+document.addEventListener('click', async (e) => {
+  const coeur = e.target.closest('[data-jaime]');
+  if (!coeur || coeur.getAttribute('aria-pressed') === 'true') return;
+  const heure = coeur.dataset.jaime;
+  coeur.setAttribute('aria-pressed', 'true');
+  try {
+    await appel('', { heure, visiteur });
+  } catch (erreur) {
+    if (erreur.statut !== 409) return coeur.setAttribute('aria-pressed', 'false');
+  }
+  memo.garder('jaime-' + heure, '1');
+  reactions();
+});
+
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'login') {
+    connecter(f.elements.pseudo.value.trim());
+    f.reset();
+    location.hash = 'journal';
+    return;
+  }
+  const champ = f.elements.texte, bouton = f.querySelector('button'), etat = f.querySelector('[role=status]');
+  bouton.disabled = true;
+  try {
+    await appel('', { heure: f.closest('article').id, texte: champ.value.trim(), visiteur, pseudo: pseudo || null });
+    champ.value = '';
+    etat.textContent = 'Merci, tu viens de nous rendre une lettre.';
+    await reactions();
+  } catch (erreur) {
+    etat.textContent = /réessaie/.test(erreur.message) ? erreur.message
+      : erreur.statut === 400 ? 'Écris au moins 2 caractères, sans lien, e-mail ni numéro de téléphone.'
+      : 'Commentaire non envoyé. Vérifie ta connexion et réessaie.';
+  }
+  bouton.disabled = false;
+});
+
+document.addEventListener('click', async (e) => {
+  const bouton = e.target.closest('[data-partager]');
+  if (!bouton) return;
+  const url = location.href.split('#')[0] + '#' + bouton.dataset.partager;
+  try {
+    if (navigator.share) return await navigator.share({ title: 'Journal 2046', url });
+    await navigator.clipboard.writeText(url);
+    bouton.textContent = 'Lien copié';
+  } catch (erreur) {
+    if (erreur.name !== 'AbortError') prompt('Copie ce lien :', url);
+  }
+});
 </script>
 </body>
 </html>

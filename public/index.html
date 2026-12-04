@@ -142,6 +142,271 @@ article{grid-template-columns:minmax(0,1fr);gap:12px}
 ::view-transition-group(reel){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media(prefers-reduced-motion:reduce){.entree h1 i,.mur img{transition:none}}
+/* Hearth — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --window: rgba(40, 38, 35, 0.62); /* The app window floating over the room photo; always with blur-window. */
+  --window-solid: #2b2926; /* Fallback for window when backdrop blur is unavailable. */
+  --card: rgba(70, 68, 67, 0.72); /* Neutral glass cards (AC, lights, charts). Sampled #464443 in the dark source. */
+  --card-solid: #3a3733; /* Contrast reference for text on card. */
+  --inset: rgba(30, 29, 27, 0.55); /* Wells inside cards: fields, segmented-control tracks, chip rows. Sampled #33312d. */
+  --chip: rgba(255, 255, 255, 0.08); /* Unselected chips, icon buttons, secondary button. */
+  --hairline: rgba(255, 255, 255, 0.08); /* Card borders, settings dividers, chart gridlines. */
+  --ink: #f6f3ee; /* Titles and values. Dark: 8.8:1 on card (#464443). Light: 15:1 on window-solid. */
+  --ink-muted: #d3ccc2; /* Room names, subtitles, axis labels. Dark: 6.1:1 on card. Light: 6.2:1. */
+  --ink-subtle: #bfb8ae; /* Captions, timestamps. Dark: 4.9:1 on card. Light: 5.1:1. */
+  --grove: #2b7a46; /* Default accent (sampled #2b7a46; the source states #2c7a47): active nav item, toggles on, primary button, add button, used-energy bars. White text 5.3:1. */
+  --grove-ink: #ffffff; /* Text and icons on grove. */
+  --mint: #61cc86; /* Running-appliance card (dishwasher, speaker). Dark text only. */
+  --mint-ink: #16261b; /* Text on mint. 7.9:1. */
+  --coral: #f2997c; /* Cold or air appliance card (fridge, purifier), money tile. Dark text only. */
+  --coral-ink: #2a1712; /* Text on coral. 7.8:1. */
+  --amber: #f1c45a; /* Solar and power: solar tile, solar bars, kW chip bolt. Dark text only. */
+  --amber-ring: #f3b63e; /* Solar donut arc. */
+  --amber-ink: #2a2108; /* Text on amber. 9.7:1. */
+  --ember: #c4501f; /* Alternate accent palette 'Ember' (value shown in the source). White text 4.65:1. */
+  --harbour: #1f6f86; /* Alternate accent palette 'Harbour' (teal). White text 5.7:1. Estimated from palette swatches. */
+  --slate: #4f5d73; /* Alternate accent palette 'Slate'. White text 6.7:1. Estimated from palette swatches. */
+  --lake: #3d6fd6; /* Alternate accent palette 'Hearth' (blue). White text 4.7:1. Estimated from palette swatches. */
+  --lamp-warm: #efe2c7; /* Dimmer fill at 'Soft' white (sampled cream of the light card). */
+  --lamp-dot-warm: #f2b45a; /* Warm colour-temperature dot. */
+  --lamp-dot-cool: #cfe0ff; /* Cool colour-temperature dot. */
+  --thermo-cold: #4aa3e8; /* Cold end of the thermostat arc (16°). */
+  --thermo-hot: #e08a3c; /* Hot end of the thermostat arc (30°). */
+  --alert: #e5484d; /* Notification dot and live dot only. */
+  --knob: #ffffff; /* Toggle knob, play button, slider thumb. */
+  --shadow-window: 0 30px 80px rgba(0, 0, 0, 0.45); /* The floating window over the room photo. */
+  --shadow-float: 0 12px 30px rgba(0, 0, 0, 0.35); /* Rail, bottom tab bar, browser capsules. */
+}
+[data-theme="light"] {
+  --window: rgba(246, 242, 236, 0.66);
+  --window-solid: #f3efe9;
+  --card: rgba(255, 255, 255, 0.62);
+  --card-solid: #fbf9f6;
+  --inset: rgba(0, 0, 0, 0.05);
+  --chip: rgba(0, 0, 0, 0.06);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --ink: #1d1b18;
+  --ink-muted: #5e574e;
+  --ink-subtle: #6b645b;
+}
+:root {
+  --space-1: 4px; /* Icon to label inside chips. */
+  --space-2: 8px; /* Between chips; inside small buttons. */
+  --space-3: 12px; /* Gap between cards in the grid. */
+  --space-4: 16px; /* Card padding (comfortable density). */
+  --space-5: 20px; /* Window padding. */
+  --space-6: 28px; /* Window margin from the screen edge; space for the rail. */
+  --radius-sm: 12px; /* Inputs, inner wells, album art. */
+  --radius-md: 20px; /* Cards (the source's Roundness slider default). */
+  --radius-lg: 28px; /* The app window. */
+  --radius-pill: 999px; /* Rail, tabs bar, chips, toggles, buttons, search. */
+  --blur-window: 28px; /* Backdrop blur of the window, rail and bars. */
+  --blur-card: 12px; /* Extra blur on neutral cards. */
+  --density-comfortable: 16px; /* Card padding in Comfortable density (default). */
+  --density-compact: 12px; /* Card padding in Compact density. */
+  --font-sans: Urbanist, "Plus Jakarta Sans", system-ui, sans-serif;
+  --text-page-title: 600 30px/36px var(--font-sans); /* Page heading inside the window. */
+  --text-reading-xl: 500 44px/48px var(--font-sans); /* Thermostat and fridge readings. */
+  --text-reading: 600 26px/32px var(--font-sans); /* Stat tiles, weather, ring centre. */
+  --text-card-title: 600 16px/22px var(--font-sans); /* Card and section titles. */
+  --text-track: 600 20px/26px var(--font-sans); /* Now-playing track title. */
+  --text-body: 500 14px/20px var(--font-sans); /* Tabs, list rows, controls. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Room under a title, footnotes, chart axes. */
+  --text-overline: 700 10px/12px var(--font-sans); /* Tiny uppercase labels inside dials. */
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.reading-xl {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.reading {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.track {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Habillage Hearth du Journal 2046. Chargé après les règles de base et tokens.css. */
+@font-face{font-family:Urbanist;font-weight:500;font-display:swap;src:url(urbanist-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:Urbanist;font-weight:600;font-display:swap;src:url(urbanist-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:Urbanist;font-weight:700;font-display:swap;src:url(urbanist-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:Urbanist;font-weight:500;font-display:swap;src:url(urbanist-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Urbanist;font-weight:600;font-display:swap;src:url(urbanist-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Urbanist;font-weight:700;font-display:swap;src:url(urbanist-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{--mem:"…";--bord:var(--space-6);--lampe:var(--amber);--clair:var(--ink);--doux:var(--ink-muted);color-scheme:dark}
+body{background:#2a221b;color:var(--ink);font:500 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#2a221b url(room-night.svg) center/cover no-repeat}
+:focus-visible,.entree :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Fenêtres et cartes de verre */
+.entree,.journal,.bas{background:var(--window);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-window);-webkit-backdrop-filter:blur(var(--blur-window)) saturate(1.2);backdrop-filter:blur(var(--blur-window)) saturate(1.2)}
+.mur a,article,.commits>div>section,.avis li{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius-lg)}
+
+/* Pilules */
+.login button,.visiteur,.actions>*,.suite>*,.commandes button,.avis form button,.journal header>a:last-child{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:var(--radius-pill);background:var(--chip);color:var(--ink);font:600 16px/1.2 var(--font-sans);text-decoration:none;cursor:pointer}
+.visiteur,.connecte .visiteur,.suite a,.avis form button,.journal header>a:last-child,.actions [aria-pressed=true]{background:var(--grove);color:var(--grove-ink)}
+.login button:hover,.actions>:hover,.commandes button:hover,.suite button:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.visiteur:hover,.connecte .visiteur:hover,.suite a:hover,.avis form button:hover,.journal header>a:last-child:hover{background:#246a3c}
+.login input,.avis input{min-height:48px;padding:0 14px;border:1px solid #8f887e;border-radius:var(--radius-sm);background:var(--inset);color:var(--ink);font:500 16px var(--font-sans)}
+
+/* Entrée */
+.entree{width:min(680px,100% - 2*var(--bord));min-height:0;margin:max(var(--bord),(100svh - 760px)/2) auto var(--bord);padding:36px clamp(20px,6vw,56px);justify-content:flex-start;align-items:center;gap:20px;color:var(--ink);text-align:center}
+.entree::before,.marque::before{content:"46";display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--amber);color:var(--amber-ink);font:700 18px var(--font-sans);letter-spacing:0}
+.entree::before{width:60px;height:60px;border-radius:18px;font-size:22px}
+.entree h1{font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.entree h1 i.perdue{opacity:.16}
+.seuil,.seuil>div{width:100%}
+.seuil{display:block}
+.seuil p{max-width:none;font-size:16px;color:var(--ink-muted)}
+.login{text-align:left}
+.login label{font-weight:600}
+.login div{flex-wrap:nowrap;gap:8px}
+.login input{flex:1 1 0}
+.login button{min-height:48px}
+.login p,.dernier{font-size:14px}
+.portes{flex-direction:column;align-items:stretch;gap:4px}
+.visiteur{min-height:48px}
+.dernier{max-width:none;padding:12px 0;color:var(--ink-muted)}
+.jauge{margin-top:16px;padding:16px;border-radius:var(--radius-md);background:var(--inset);text-align:left}
+.jauge div{font-weight:600}
+.jauge b,.jauge b span{height:10px;border-radius:10px}
+.jauge b{background:rgba(255,255,255,.14)}
+.jauge b span{background:var(--amber-ring)}
+
+/* En-tête */
+.journal{max-width:1180px;width:calc(100% - 2*var(--bord));margin:var(--bord) auto;padding:var(--space-5);scroll-margin-top:var(--bord)}
+.journal header{gap:var(--space-2) var(--space-3);min-height:0;margin-bottom:var(--space-4);padding:8px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--chip)}
+.journal header>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;font-weight:600}
+.marque{margin-right:auto;font-size:17px}
+.journal header>.retour{padding:0 8px;line-height:44px}
+html:not(.lecteur) .journal .retour,.seul .journal .retour{display:none}
+.journal header>a:last-child{order:2;padding:0 18px}
+.journal header::after{order:1;content:"Mémoire " var(--mem);display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);background:var(--inset);border:1px solid var(--amber-ring);font-size:14px;font-weight:600;white-space:nowrap}
+.lecteur:not(.seul) .fil{margin:0 auto}
+.fil a{font-size:14px;color:var(--ink-muted)}
+.fil .heures a{min-height:44px}
+.fil s,.fil [aria-current] s{background:rgba(255,255,255,.22)}
+.fil .vu s{background:rgba(255,255,255,.55)}
+.fil i{background:var(--amber-ring)}
+
+/* Mur des réels */
+.mur h1{margin:8px 0 16px;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.mur div{gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(min(250px,42%),1fr))}
+.mur a{padding:12px 12px 16px;font-weight:600}
+.mur img{border-radius:18px}
+.mur b{font-weight:600}
+@media(hover:hover){.mur a:hover{background:rgba(92,89,86,.8)}.mur a:hover img{transform:none}}
+
+/* Lecteur */
+.ambiance{opacity:.2}
+article{gap:20px clamp(24px,4vw,56px);padding:var(--space-5)}
+.media{--large:max(240px,min(calc((100svh - 210px)*.5625),400px))}
+.scene{border-radius:var(--radius-md)}
+.scene.arret::after{background:var(--knob) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231d1b18'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/48px no-repeat}
+.suite{background:rgba(30,29,27,.88)}
+.suite>*{min-height:48px}
+.commandes{margin-top:12px;justify-content:flex-start}
+.commandes button{font-size:15px}
+.commandes button:first-child{background:var(--knob);color:#1d1b18}
+.recit{padding-top:8px}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.18;letter-spacing:-.01em}
+.heure{font-weight:600}
+.actions{gap:8px}
+
+/* Échec de l'heure : une carte corail, en liste ou en paragraphes (ceux qui suivent les mots-dièse du journal) */
+dl{margin-top:24px;padding:20px;gap:12px;border-radius:var(--radius-lg)}
+dl,.recit>.mots~p{background:var(--coral);color:var(--coral-ink)}
+dl::before,.recit>.mots+p::before{content:"Échec de l'heure";display:block;font-size:20px;font-weight:700}
+dt{font-weight:700}
+dd{color:inherit}
+.recit>.mots~p{margin:0;padding:0 20px 12px}
+.recit>.mots+p{margin-top:24px;padding-top:20px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.recit>.mots~p:not(:has(+p)){padding-bottom:20px;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.recit>.mots+p:not(:has(+p)){border-radius:var(--radius-lg)}
+
+/* Commentaires, commits, pied de page */
+.avis li{margin-bottom:8px;padding:12px 16px;border-radius:var(--radius-md);background:var(--inset)}
+.bas{width:calc(100% - 2*var(--bord));max-width:1180px;margin-bottom:var(--bord);padding:var(--space-5)}
+.commits{padding:0 0 20px;scroll-margin-top:calc(var(--bord) + var(--space-5))}
+.commits h2{margin:0 0 16px;font-size:clamp(24px,3vw,30px)}
+.commits>div{gap:var(--space-3);align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.commits>div>section{padding:20px}
+.commits h3{font-size:20px}
+.commits h3 span{font-size:14px;font-weight:500}
+.commits li{border-top:1px solid var(--hairline);font-size:15px}
+.commits summary{font-size:15px;min-height:44px}
+footer{align-items:center;padding:12px 0 0;border-color:var(--hairline);font-size:14px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer::after{content:"Style Hearth, inspiré d'un reel de _code_and_chill_";flex:1 0 100%}
+
+@media(max-width:820px){
+.journal header{padding:8px}
+.media{--large:min(100%,max(240px,calc((100svh - 250px)*.5625)))}
+.fil .heures a{padding:18px 0 17px}
+}
+@media(max-width:639px){
+:root{--bord:8px}
+.entree{padding:24px 16px}
+.journal,.bas{padding:12px}
+.journal header{gap:8px}
+.journal header::after{content:var(--mem);padding:0 10px}
+.journal header>a,.journal header>a:last-child{font-size:14px;gap:8px}
+.journal header>a:last-child{padding:0 12px}
+.journal header>.retour{padding:0 2px}
+.lecteur .journal header>a.retour{margin-right:auto}
+.mur a{padding:8px 8px 12px;border-radius:22px;font-size:15px}
+.mur img{border-radius:15px}
+article{padding:12px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.entree,.journal,.bas{background:var(--window-solid)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+:root:has(#barre[style*="width: 0%"]){--mem:"0 %"}:root:has(#barre[style*="width: 1%"]){--mem:"1 %"}:root:has(#barre[style*="width: 2%"]){--mem:"2 %"}:root:has(#barre[style*="width: 3%"]){--mem:"3 %"}:root:has(#barre[style*="width: 4%"]){--mem:"4 %"}:root:has(#barre[style*="width: 5%"]){--mem:"5 %"}:root:has(#barre[style*="width: 6%"]){--mem:"6 %"}:root:has(#barre[style*="width: 7%"]){--mem:"7 %"}:root:has(#barre[style*="width: 8%"]){--mem:"8 %"}:root:has(#barre[style*="width: 9%"]){--mem:"9 %"}:root:has(#barre[style*="width: 10%"]){--mem:"10 %"}:root:has(#barre[style*="width: 11%"]){--mem:"11 %"}:root:has(#barre[style*="width: 12%"]){--mem:"12 %"}:root:has(#barre[style*="width: 13%"]){--mem:"13 %"}:root:has(#barre[style*="width: 14%"]){--mem:"14 %"}:root:has(#barre[style*="width: 15%"]){--mem:"15 %"}:root:has(#barre[style*="width: 16%"]){--mem:"16 %"}:root:has(#barre[style*="width: 17%"]){--mem:"17 %"}:root:has(#barre[style*="width: 18%"]){--mem:"18 %"}:root:has(#barre[style*="width: 19%"]){--mem:"19 %"}:root:has(#barre[style*="width: 20%"]){--mem:"20 %"}:root:has(#barre[style*="width: 21%"]){--mem:"21 %"}:root:has(#barre[style*="width: 22%"]){--mem:"22 %"}:root:has(#barre[style*="width: 23%"]){--mem:"23 %"}:root:has(#barre[style*="width: 24%"]){--mem:"24 %"}:root:has(#barre[style*="width: 25%"]){--mem:"25 %"}:root:has(#barre[style*="width: 26%"]){--mem:"26 %"}:root:has(#barre[style*="width: 27%"]){--mem:"27 %"}:root:has(#barre[style*="width: 28%"]){--mem:"28 %"}:root:has(#barre[style*="width: 29%"]){--mem:"29 %"}:root:has(#barre[style*="width: 30%"]){--mem:"30 %"}:root:has(#barre[style*="width: 31%"]){--mem:"31 %"}:root:has(#barre[style*="width: 32%"]){--mem:"32 %"}:root:has(#barre[style*="width: 33%"]){--mem:"33 %"}:root:has(#barre[style*="width: 34%"]){--mem:"34 %"}:root:has(#barre[style*="width: 35%"]){--mem:"35 %"}:root:has(#barre[style*="width: 36%"]){--mem:"36 %"}:root:has(#barre[style*="width: 37%"]){--mem:"37 %"}:root:has(#barre[style*="width: 38%"]){--mem:"38 %"}:root:has(#barre[style*="width: 39%"]){--mem:"39 %"}:root:has(#barre[style*="width: 40%"]){--mem:"40 %"}:root:has(#barre[style*="width: 41%"]){--mem:"41 %"}:root:has(#barre[style*="width: 42%"]){--mem:"42 %"}:root:has(#barre[style*="width: 43%"]){--mem:"43 %"}:root:has(#barre[style*="width: 44%"]){--mem:"44 %"}:root:has(#barre[style*="width: 45%"]){--mem:"45 %"}:root:has(#barre[style*="width: 46%"]){--mem:"46 %"}:root:has(#barre[style*="width: 47%"]){--mem:"47 %"}:root:has(#barre[style*="width: 48%"]){--mem:"48 %"}:root:has(#barre[style*="width: 49%"]){--mem:"49 %"}:root:has(#barre[style*="width: 50%"]){--mem:"50 %"}:root:has(#barre[style*="width: 51%"]){--mem:"51 %"}:root:has(#barre[style*="width: 52%"]){--mem:"52 %"}:root:has(#barre[style*="width: 53%"]){--mem:"53 %"}:root:has(#barre[style*="width: 54%"]){--mem:"54 %"}:root:has(#barre[style*="width: 55%"]){--mem:"55 %"}:root:has(#barre[style*="width: 56%"]){--mem:"56 %"}:root:has(#barre[style*="width: 57%"]){--mem:"57 %"}:root:has(#barre[style*="width: 58%"]){--mem:"58 %"}:root:has(#barre[style*="width: 59%"]){--mem:"59 %"}:root:has(#barre[style*="width: 60%"]){--mem:"60 %"}:root:has(#barre[style*="width: 61%"]){--mem:"61 %"}:root:has(#barre[style*="width: 62%"]){--mem:"62 %"}:root:has(#barre[style*="width: 63%"]){--mem:"63 %"}:root:has(#barre[style*="width: 64%"]){--mem:"64 %"}:root:has(#barre[style*="width: 65%"]){--mem:"65 %"}:root:has(#barre[style*="width: 66%"]){--mem:"66 %"}:root:has(#barre[style*="width: 67%"]){--mem:"67 %"}:root:has(#barre[style*="width: 68%"]){--mem:"68 %"}:root:has(#barre[style*="width: 69%"]){--mem:"69 %"}:root:has(#barre[style*="width: 70%"]){--mem:"70 %"}:root:has(#barre[style*="width: 71%"]){--mem:"71 %"}:root:has(#barre[style*="width: 72%"]){--mem:"72 %"}:root:has(#barre[style*="width: 73%"]){--mem:"73 %"}:root:has(#barre[style*="width: 74%"]){--mem:"74 %"}:root:has(#barre[style*="width: 75%"]){--mem:"75 %"}:root:has(#barre[style*="width: 76%"]){--mem:"76 %"}:root:has(#barre[style*="width: 77%"]){--mem:"77 %"}:root:has(#barre[style*="width: 78%"]){--mem:"78 %"}:root:has(#barre[style*="width: 79%"]){--mem:"79 %"}:root:has(#barre[style*="width: 80%"]){--mem:"80 %"}:root:has(#barre[style*="width: 81%"]){--mem:"81 %"}:root:has(#barre[style*="width: 82%"]){--mem:"82 %"}:root:has(#barre[style*="width: 83%"]){--mem:"83 %"}:root:has(#barre[style*="width: 84%"]){--mem:"84 %"}:root:has(#barre[style*="width: 85%"]){--mem:"85 %"}:root:has(#barre[style*="width: 86%"]){--mem:"86 %"}:root:has(#barre[style*="width: 87%"]){--mem:"87 %"}:root:has(#barre[style*="width: 88%"]){--mem:"88 %"}:root:has(#barre[style*="width: 89%"]){--mem:"89 %"}:root:has(#barre[style*="width: 90%"]){--mem:"90 %"}:root:has(#barre[style*="width: 91%"]){--mem:"91 %"}:root:has(#barre[style*="width: 92%"]){--mem:"92 %"}:root:has(#barre[style*="width: 93%"]){--mem:"93 %"}:root:has(#barre[style*="width: 94%"]){--mem:"94 %"}:root:has(#barre[style*="width: 95%"]){--mem:"95 %"}:root:has(#barre[style*="width: 96%"]){--mem:"96 %"}:root:has(#barre[style*="width: 97%"]){--mem:"97 %"}:root:has(#barre[style*="width: 98%"]){--mem:"98 %"}:root:has(#barre[style*="width: 99%"]){--mem:"99 %"}:root:has(#barre[style*="width: 100%"]){--mem:"100 %"}
 </style>
 </head>
 <body>
